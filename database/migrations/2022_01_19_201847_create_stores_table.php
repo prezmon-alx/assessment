@@ -15,17 +15,13 @@ class CreateStoresTable extends Migration
     {
         Schema::create('stores', function (Blueprint $table) {
             $table->id();
-
-            $table->unsignedBigInteger('brand_id');
+            $table->foreignId('brand_id')->constrained()->onDelete('cascade');
             $table->unsignedBigInteger('number');
             $table->string('address');
             $table->string('city');
             $table->string('state');
             $table->string('zip_code');
-
             $table->timestamps();
-
-            $table->foreign('brand_id')->references('id')->on('brands');
         });
     }
 
